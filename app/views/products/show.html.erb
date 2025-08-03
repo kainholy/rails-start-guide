@@ -1,0 +1,14 @@
+<%= render "inventory", product: @product %>
+
+<% cache @product do %>
+  <h1><%= @product.name %></h1>
+  <%= @product.description %>
+  <%= image_tag @product.featured_image if @product.featured_image.attached? %>
+    <p>Inventory Count: <%= @product.inventory_count %></p>
+<% end %>
+
+<p><%= link_to "Back", products_path %></p>
+<% if authenticated? %>
+  <%= link_to "Edit", edit_product_path(@product) %>
+  <%= button_to "Destroy", @product, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+<% end %>
